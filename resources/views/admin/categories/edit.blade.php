@@ -1,22 +1,32 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800">Edit Kategori</h2>
+        <h2 class="font-bold text-xl text-gray-900 leading-tight">
+            Edit Kategori: {{ $category->name }}
+        </h2>
     </x-slot>
 
-    <div class="py-12">
+    <div class="py-8">
         <div class="max-w-xl mx-auto sm:px-6 lg:px-8">
-            <div class="bg-white p-6 rounded-lg shadow-sm">
+            <div class="bg-white p-5 rounded-lg border border-gray-200">
                 <form action="{{ route('admin.categories.update', $category) }}" method="POST">
                     @csrf @method('PUT')
-                    <div>
-                        <label class="block text-sm font-medium text-gray-700">Nama Kategori</label>
-                        <input type="text" name="name" value="{{ old('name', $category->name) }}" required
-                               class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
-                        @error('name')<span class="text-red-500 text-xs">{{ $message }}</span>@enderror
+                    <div class="space-y-4">
+                        <div>
+                            <x-input-label for="name" :value="__('Nama Kategori')" />
+                            <x-text-input id="name" name="name" type="text" class="mt-1 block w-full" value="{{ old('name', $category->name) }}" required autofocus />
+                            @error('name')<x-input-error :messages="[$message]" class="mt-1" />@enderror
+                        </div>
+                        <div>
+                            <x-input-label for="slug" :value="__('Slug (URL-friendly)')" />
+                            <x-text-input id="slug" name="slug" type="text" class="mt-1 block w-full" value="{{ old('slug', $category->slug) }}" />
+                            @error('slug')<x-input-error :messages="[$message]" class="mt-1" />@enderror
+                        </div>
                     </div>
-                    <div class="mt-4 flex justify-end space-x-2">
-                        <a href="{{ route('admin.categories.index') }}" class="px-4 py-2 border rounded-md text-sm">Batal</a>
-                        <button type="submit" class="px-4 py-2 bg-indigo-600 text-white rounded-md text-sm hover:bg-indigo-700">Update</button>
+                    <div class="mt-6 flex justify-end space-x-2">
+                        <a href="{{ route('admin.categories.index') }}" class="inline-flex items-center gap-1 rounded-md border border-gray-300 bg-white px-4 py-2 text-sm font-semibold text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:ring-offset-2">
+                            Batal
+                        </a>
+                        <x-primary-button>Update Kategori</x-primary-button>
                     </div>
                 </form>
             </div>

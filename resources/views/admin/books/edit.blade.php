@@ -1,64 +1,73 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800">Edit Buku: {{ $book->title }}</h2>
+        <h2 class="font-bold text-xl text-gray-900 leading-tight">
+            Edit Buku: {{ $book->title }}
+        </h2>
     </x-slot>
 
-    <div class="py-12">
+    <div class="py-8">
         <div class="max-w-2xl mx-auto sm:px-6 lg:px-8">
-            <div class="bg-white p-6 rounded-lg shadow-sm">
+            <div class="bg-white p-5 rounded-lg border border-gray-200">
                 <form action="{{ route('admin.books.update', $book) }}" method="POST" enctype="multipart/form-data">
                     @csrf @method('PUT')
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div class="md:col-span-2">
-                            <label class="block text-sm font-medium text-gray-700">Judul Buku</label>
-                            <input type="text" name="title" value="{{ old('title', $book->title) }}" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm">
-                            @error('title')<span class="text-red-500 text-xs">{{ $message }}</span>@enderror
+                            <x-input-label for="title" :value="__('Judul Buku')" />
+                            <x-text-input id="title" name="title" type="text" class="mt-1 block w-full" value="{{ old('title', $book->title) }}" required />
+                            @error('title')<x-input-error :messages="[$message]" class="mt-1" />@enderror
                         </div>
                         <div>
-                            <label class="block text-sm font-medium text-gray-700">Kategori</label>
-                            <select name="category_id" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm">
+                            <x-input-label for="category_id" :value="__('Kategori')" />
+                            <select name="category_id" id="category_id" required class="mt-1 block w-full rounded-md border border-gray-300 text-sm py-2 px-3 focus:border-teal-500 focus:ring-teal-500">
                                 @foreach($categories as $cat)
                                     <option value="{{ $cat->id }}" {{ old('category_id', $book->category_id) == $cat->id ? 'selected' : '' }}>{{ $cat->name }}</option>
                                 @endforeach
                             </select>
                         </div>
                         <div>
-                            <label class="block text-sm font-medium text-gray-700">ISBN</label>
-                            <input type="text" name="isbn" value="{{ old('isbn', $book->isbn) }}" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm">
-                            @error('isbn')<span class="text-red-500 text-xs">{{ $message }}</span>@enderror
+                            <x-input-label for="isbn" :value="__('ISBN')" />
+                            <x-text-input id="isbn" name="isbn" type="text" class="mt-1 block w-full" value="{{ old('isbn', $book->isbn) }}" required />
+                            @error('isbn')<x-input-error :messages="[$message]" class="mt-1" />@enderror
                         </div>
                         <div>
-                            <label class="block text-sm font-medium text-gray-700">Penulis</label>
-                            <input type="text" name="author" value="{{ old('author', $book->author) }}" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm">
+                            <x-input-label for="author" :value="__('Penulis')" />
+                            <x-text-input id="author" name="author" type="text" class="mt-1 block w-full" value="{{ old('author', $book->author) }}" />
+                            @error('author')<x-input-error :messages="[$message]" class="mt-1" />@enderror
                         </div>
                         <div>
-                            <label class="block text-sm font-medium text-gray-700">Penerbit</label>
-                            <input type="text" name="publisher" value="{{ old('publisher', $book->publisher) }}" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm">
+                            <x-input-label for="publisher" :value="__('Penerbit')" />
+                            <x-text-input id="publisher" name="publisher" type="text" class="mt-1 block w-full" value="{{ old('publisher', $book->publisher) }}" />
+                            @error('publisher')<x-input-error :messages="[$message]" class="mt-1" />@enderror
                         </div>
                         <div>
-                            <label class="block text-sm font-medium text-gray-700">Tahun Terbit</label>
-                            <input type="number" name="year" value="{{ old('year', $book->year) }}" min="1900" max="{{ date('Y')+1 }}" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm">
+                            <x-input-label for="year" :value="__('Tahun Terbit')" />
+                            <x-text-input id="year" name="year" type="number" class="mt-1 block w-full" value="{{ old('year', $book->year) }}" min="1900" max="{{ date('Y')+1 }}" required />
                         </div>
                         <div>
-                            <label class="block text-sm font-medium text-gray-700">Jumlah Stok</label>
-                            <input type="number" name="stock" value="{{ old('stock', $book->stock) }}" min="0" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm">
+                            <x-input-label for="stock" :value="__('Jumlah Stok')" />
+                            <x-text-input id="stock" name="stock" type="number" class="mt-1 block w-full" value="{{ old('stock', $book->stock) }}" min="0" required />
                         </div>
                         <div class="md:col-span-2">
-                            <label class="block text-sm font-medium text-gray-700">Ganti Cover (opsional)</label>
+                            <x-input-label for="cover" :value="__('Ganti Cover (opsional)')" />
                             @if($book->cover)
-                                <img src="{{ asset('storage/' . $book->cover) }}" class="w-16 h-20 object-cover rounded mb-2">
+                                <div class="mt-1 mb-3 flex items-center gap-2">
+                                    <img src="{{ asset('storage/' . $book->cover) }}" class="w-16 h-20 object-cover rounded-md border border-gray-200">
+                                    <span class="text-xs text-gray-500">Cover saat ini</span>
+                                </div>
                             @endif
-                            <input type="file" name="cover" accept="image/*" class="mt-1 block w-full text-sm text-gray-500">
-                            @error('cover')<span class="text-red-500 text-xs">{{ $message }}</span>@enderror
+                            <input type="file" id="cover" name="cover" accept="image/*" class="mt-1 block w-full text-sm text-gray-500">
+                            @error('cover')<x-input-error :messages="[$message]" class="mt-1" />@enderror
                         </div>
                         <div class="md:col-span-2">
-                            <label class="block text-sm font-medium text-gray-700">Deskripsi / Sinopsis</label>
-                            <textarea name="description" rows="3" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm">{{ old('description', $book->description) }}</textarea>
+                            <x-input-label for="description" :value="__('Deskripsi / Sinopsis')" />
+                            <textarea name="description" id="description" rows="3" class="mt-1 block w-full rounded-md border border-gray-300 text-sm py-2 px-3 focus:border-teal-500 focus:ring-teal-500">{{ old('description', $book->description) }}</textarea>
                         </div>
                     </div>
                     <div class="mt-6 flex justify-end space-x-2">
-                        <a href="{{ route('admin.books.index') }}" class="px-4 py-2 border rounded-md text-sm">Batal</a>
-                        <button type="submit" class="px-4 py-2 bg-indigo-600 text-white rounded-md text-sm hover:bg-indigo-700">Update Buku</button>
+                        <a href="{{ route('admin.books.index') }}" class="inline-flex items-center gap-1 rounded-md border border-gray-300 bg-white px-4 py-2 text-sm font-semibold text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:ring-offset-2">
+                            Batal
+                        </a>
+                        <x-primary-button>Update Buku</x-primary-button>
                     </div>
                 </form>
             </div>
